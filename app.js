@@ -35,7 +35,7 @@ const inventarioLibros = [
 let opcion = 0
 do {
     alert("Bienvenido al sistema")
-    let opcion_ingresada = parseInt(prompt("Ingrese la opción que desee: \n1. Agregar un libro \n2. Salir"))
+    let opcion_ingresada = parseInt(prompt("Ingrese la opción que desee: \n1. Agregar un libro \n2. Ver libros disponibles \n3. Salir"))
     opcion = opcion_ingresada + opcion
     switch (opcion) {
         case 1:
@@ -58,6 +58,13 @@ do {
             opcion = 0
             break;
         case 2:
+            const librosDisponibles = inventarioLibros.filter(libro => libro.disponible)
+            console.log(librosDisponibles);
+            const [{titulo, autor}] = librosDisponibles
+            alert(`Libros disponibles recomendados: ${titulo} de ${autor}`)
+            opcion = 0
+            break;
+        case 3:
             alert("Gracias por usar el sistema")
             break;
     
@@ -65,7 +72,7 @@ do {
             alert("Ingrese una opción valida")
             break
     }
-} while (opcion != 2);
+} while (opcion != 3);
 
 console.log(inventarioLibros );
 
